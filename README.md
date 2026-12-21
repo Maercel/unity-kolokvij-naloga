@@ -3,6 +3,8 @@
 
 **Tema:** Unity -> Geometrija in sredstva -> Transformacije – Primerjaj lokalni in svetovni premik, vrtenje ter merilo.
 
+Raziskal sem, kako Unity računa lokalne in svetovne transformacije v hierarhiji objektov. Na tanku sem preizkusil premik, vrtenje in merilo ter ugotovil, da se vrtenja seštevajo, merila pa množijo.
+
 Demonstracija je majhna igra s tankom.
 
 ![Zaslonski posnetek](docs/tank.png)
@@ -13,7 +15,7 @@ Hierarhija v sceni: `Turret` je otrok objekta `Tank`, `Barrel` pa otrok objekta 
 
 ---
 
-## Utemeljitev izbire
+## UTEMELJITEV IZBIRE
 
 V Unityju sem za maturo že razvil igro za Android, zato mi je igralni pogon znan.
 Transformacije se mi zdijo zanimive, ker jih uporablja vsak objekt v igri.
@@ -34,10 +36,10 @@ Transformacije se mi zdijo zanimive, ker jih uporablja vsak objekt v igri.
 V kodi je to isti klic, razlika je le v prostoru:
 
 ```csharp
-transform.Translate(Vector3.forward * speed * Time.deltaTime, space); // Space.Self ali Space.World
+transform.Translate(Vector3.forward * moveSpeed * Time.deltaTime, space); // Space.Self ali Space.World
 ```
 
-### 2. Vrtenje (rotation)
+### 2. VRTENJE (rotation)
 
 ![Vrtenje](docs/rotation.gif)
 
@@ -67,7 +69,7 @@ transform.rotation = Quaternion.Euler(0f, worldYaw, 0f);
 - `dt` je `Time.deltaTime`.
 - `worldYaw` je smer turret v stopinjah.
 
-### 3. Merilo (scale)
+### 3. MERILO (scale)
 
 ![Merilo](docs/scale.gif)
 
@@ -86,7 +88,7 @@ V zadnjem koraku barrel ni bil spremenjen (lokalno ostane 1,95), njegovo svetovn
 
 ---
 
-## Navodila za uporabo
+## NAVODILA ZA UPORABO
 
 1. Odpri projekt v **Unity 6000.3.11f1** (Unity 6.3 LTS).
 2. Odpri sceno `Assets/Scenes/TankGame.unity`.
@@ -110,13 +112,19 @@ V zadnjem koraku barrel ni bil spremenjen (lokalno ostane 1,95), njegovo svetovn
 
 ---
 
-## Scenariji uporabe
+## SCENARIJI UPORABE
 
 1. **Vožnja vozila ali hoja igralca:** premik naprej v lokalnem prostoru (kamor je obrnjen).
 2. **Turret tanka:** ostane obrnjen proti cilju v svetu, tudi ko se tank ali objekt, na katerem je, premika ali obrača.
 3. **Gravitacija, veter:** sila vedno v isti svetovni smeri.
 4. **Orožje v roki ali čelada na glavi:** otrok lika, ki se premika in vrti skupaj z njim.
-5. **Sončni sistem:** luna kroži okrog planeta, planet okoli sonca, vrtenja se seštevajo po hierarhiji.
+5. **Sončni sistem:** luna kroži okoli planeta, planet okoli sonca, vrtenja se seštevajo po hierarhiji.
 6. **Spreminjanje velikosti skupine objektov:** povečamo starša in vsi otroci se sorazmerno povečajo.
 
 ---
+
+## KRITIČNA OCENA
+
+V Unityju lokalni in svetovni prostor pri premiku in vrtenju delujeta brez težav. 
+Edina omejitev je pri merilu: svetovnega merila (`lossyScale`) ni mogoče nastaviti posebej za vsak objekt, ker ga Unity dovoli samo brati. 
+Nastaviti je mogoče le lokalno merilo (`localScale`), svetovno pa je vedno odvisno od merila staršev.
