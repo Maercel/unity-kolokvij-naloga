@@ -1,7 +1,7 @@
 # Unity: lokalni in svetovni premik, vrtenje ter merilo
 
 
-**Tema:** Unity -> Geometrija in sredstva -> Transformacije – *primerjaj lokalni in svetovni premik, vrtenje ter merilo.*
+**Tema:** Unity -> Geometrija in sredstva -> Transformacije – Primerjaj lokalni in svetovni premik, vrtenje ter merilo.
 
 Demonstracija je majhna igra s tankom.
 
