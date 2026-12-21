@@ -13,6 +13,10 @@ Hierarhija v sceni: `Turret` je otrok objekta `Tank`, `Barrel` pa otrok objekta 
 
 ![Hierarhija](docs/hierarchy.png)
 
+**Na zaslonu:**
+- **HUD** (levo zgoraj) za izbrani del kaže lokalne in svetovne vrednosti drugo ob drugi: *Position*, *Rotation* (v stopinjah) in *Scale*.
+- **Osi:** svetle črte (X rdeča, Y zelena, Z modra) na vsakem delu (object) tanka, kažejo, kam je ta del obrnjen (lokalne osi). Na izbranem delu so še blede črte, ki kažejo **svetovne osi**, ki so vedno enake (se ne spreminjajo).
+
 ---
 
 ## UTEMELJITEV IZBIRE
@@ -105,10 +109,6 @@ V zadnjem koraku barrel ni bil spremenjen (lokalno ostane 1,95), njegovo svetovn
 | **PgUp / PgDn** | povečanje / pomanjšanje izbranega dela |
 | **C** | kamera: fiksna stran sveta ↔ za tankom |
 | **R** | ponastavitev |
-
-**Na zaslonu:**
-- **HUD** (levo zgoraj) za izbrani del kaže lokalne in svetovne vrednosti drugo ob drugi: *Position*, *Rotation* (v stopinjah) in *Scale*.
-- **Osi:** svetle črte (X rdeča, Y zelena, Z modra) na vsakem delu kažejo, kam je ta del obrnjen (lokalne osi). Na izbranem delu so še blede črte, ki kažejo **svetovne osi**, ki so vedno enake (se ne spreminjajo). 
 
 ---
 
